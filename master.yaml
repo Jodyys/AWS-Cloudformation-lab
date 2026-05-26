@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Resources:
+
+  NetworkStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: https://jodyysyuds-bucket-s3-lab.s3.amazonaws.com/network.yaml
+
+  ComputeStack:
+    Type: AWS::CloudFormation::Stack
+    DependsOn: NetworkStack
+    Properties:
+      TemplateURL: https://jodyysyuds-bucket-s3-lab.s3.amazonaws.com/compute.yaml
+
+  StorageStack:
+    Type: AWS::CloudFormation::Stack
+    Properties:
+      TemplateURL: https://jodyysyuds-bucket-s3-lab.s3.amazonaws.com/storage.yaml
+
+  DatabaseStack:
+    Type: AWS::CloudFormation::Stack
+    DependsOn: NetworkStack
+    Properties:
+      TemplateURL: https://jodyysyuds-bucket-s3-lab.s3.amazonaws.com/database.yaml

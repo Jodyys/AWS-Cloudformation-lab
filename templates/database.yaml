@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Resources:
+
+  MyDB:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Delete
+
+    Properties:
+      DBInstanceIdentifier: my-rds-instances
+
+      DBName: mydatabase
+
+      AllocatedStorage: 20
+      DBInstanceClass: db.t4g.micro
+      Engine: mysql
+      MasterUsername: admin
+      MasterUserPassword: Password123!
+      PubliclyAccessible: true
+
+      DeletionProtection: false

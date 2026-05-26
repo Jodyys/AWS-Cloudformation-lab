@@ -1,0 +1,19 @@
+# AWS
+.aws/
+
+# EC2 Keys
+*.pem
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# macOS
+.DS_Store
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
